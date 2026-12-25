@@ -62,3 +62,7 @@ blok('kart_dijital', 'kart', 'pin {PIN:pin:dijital:13} {T:secim:ackapatters}', {
 ## Lisanslar
 
 Kullanılan açık kaynak yazılımların lisansları `kutuphane/lisanslar/`, `kutuphane/mediapipe/LICENSE.txt` ve `kutuphane/yazitipleri/OFL.txt` dosyalarındadır.
+
+## afi adı hakkında
+
+afi, bu eğitim projelerinin ve maskot robotunun adıdır. Bu proje ücretsiz bir eğitim çalışmasıdır, ticari amaç taşımaz. Benzer adlı firma ve markalarla bağlantısı yoktur.

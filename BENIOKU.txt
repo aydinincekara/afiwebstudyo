@@ -12,3 +12,5 @@ Projeler tarayıcıda saklanır. Ortak bilgisayarda işin bitince "Zip indir" il
 Nasıl kullanılacağı: kilavuz.html
 Bu klasör olmadan kurmak için: AFI-Web-Studyo-Kurulum-0.2.0.exe
 Geliştirmek isteyenler için: README.md
+
+afi, bu eğitim projelerinin ve maskot robotunun adıdır. Bu proje ücretsiz bir eğitim çalışmasıdır, ticari amaç taşımaz. Benzer adlı firma ve markalarla bağlantısı yoktur.
