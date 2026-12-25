@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFİ Web Stüdyo</title>
+  <meta name="theme-color" content="#1B1A3D">
+  <link rel="icon" href="studyo/simge.svg">
+  <link rel="stylesheet" href="studyo/studyo.css">
+</head>
+<body>
+  <noscript><p class="yukleniyor">Stüdyo JavaScript ile çalışır. Tarayıcında JavaScript kapalı.</p></noscript>
+
+  <!-- ==================== KARŞILAMA ==================== -->
+  <div id="karsilama" hidden>
+    <header class="ust k-ust">
+      <span class="marka"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 0H8L10 4H18L20 0H38A2 2 0 0 1 40 2V16A2 2 0 0 1 38 18H20L18 22H10L8 18H2A2 2 0 0 1 0 16V2A2 2 0 0 1 2 0Z" fill="#4F67FF"/><path d="M2 21H8L10 25H18L20 21H30A2 2 0 0 1 32 23V37A2 2 0 0 1 30 39H20L18 43H10L8 39H2A2 2 0 0 1 0 37V23A2 2 0 0 1 2 21Z" fill="#FFC53D"/></svg><b>AFİ</b> Web Stüdyo</span>
+      <nav class="k-ust-sag" aria-label="Stüdyo hakkında"><button class="ust-baglanti" id="k-surum" type="button" title="Bu sürümde neler yeni?"></button><a class="ust-baglanti" id="k-kilavuz" href="kilavuz.html" target="_blank" rel="noopener">Kılavuz</a></nav>
+    </header>
+    <main>
+      <section class="oda">
+        <div class="oda-ic">
+          <div class="oda-yazi">
+            <h1>Kolunu kaldır, ışık yansın</h1>
+            <p>Kuklanın elini tut ve yukarı çek. Göz görür, poz tanınır, blok karar verir, kart çalışır. Bu zinciri kendi sayfan ve kendi kartın için kuracaksın.</p>
+            <div class="oda-dugmeler"><button id="k-yeni" class="dugme ana buyuk" type="button">Yeni proje</button><button id="k-zip" class="dugme buyuk" type="button">Zip’ten aç</button></div>
+          </div>
+          <div class="oda-sahne">
+            <div class="lamba lamba-sol" id="lamba-sol" aria-hidden="true"><svg viewBox="0 0 80 190"><path d="M40 0v98" stroke="#1B1A3D" stroke-width="3"/><path d="M28 98h24v16H28z" fill="#1B1A3D"/><path class="cam" d="M40 112c19 0 30 13 30 30 0 13-8 20-13 27-3 4-4 9-4 9H27s-1-5-4-9c-5-7-13-14-13-27 0-17 11-30 30-30z"/><path d="M32 150l8-12 8 12" fill="none" stroke="#1B1A3D" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <canvas id="gosteri" role="img" aria-label="Kukla. Ellerini fareyle yukarı çekince lambalar yanar."></canvas>
+            <div class="lamba lamba-sag" id="lamba-sag" aria-hidden="true"><svg viewBox="0 0 80 190"><path d="M40 0v98" stroke="#1B1A3D" stroke-width="3"/><path d="M28 98h24v16H28z" fill="#1B1A3D"/><path class="cam" d="M40 112c19 0 30 13 30 30 0 13-8 20-13 27-3 4-4 9-4 9H27s-1-5-4-9c-5-7-13-14-13-27 0-17 11-30 30-30z"/><path d="M32 150l8-12 8 12" fill="none" stroke="#1B1A3D" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="hat" id="gosteri-hat" aria-label="Algı hattı"></div>
+      </section>
+      <div class="k-govde">
+        <section id="projelerim" hidden><h2>Projelerim</h2><ul class="galeri" id="proje-listesi"></ul><button class="baglanti" id="proje-hepsi" type="button" hidden></button></section>
+        <section><h2>Hazır siteler</h2><p>Bitmiş bir siteyi aç; yazılarını, resimlerini ve renklerini değiştirip kendi siten yap.</p><p class="k-telefon">Telefonda siteleri ve projeleri deneyebilirsin. Düzenlemek için bilgisayar ya da tablet kullan.</p><ul class="galeri" id="siteler"></ul></section>
+        <section><h2>Kamera ve kart projeleri</h2><p>Hepsi kuklayla ve sanal kartla hemen çalışır. Kameran ya da kartın varsa sonra bağlarsın.</p><ul id="sablonlar"></ul></section>
+        <p class="k-dip" id="k-dip">Projeler bu tarayıcıda durur. Ortak bir bilgisayardaysan işin bitince zip indir.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== STÜDYO ==================== -->
+  <div id="studyo" hidden>
+    <header class="ust">
+      <h1 class="yalniz-okur">AFİ Web Stüdyo</h1>
+      <button class="marka" id="marka" type="button" title="Projelerim"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 0H8L10 4H18L20 0H38A2 2 0 0 1 40 2V16A2 2 0 0 1 38 18H20L18 22H10L8 18H2A2 2 0 0 1 0 16V2A2 2 0 0 1 2 0Z" fill="#4F67FF"/><path d="M2 21H8L10 25H18L20 21H30A2 2 0 0 1 32 23V37A2 2 0 0 1 30 39H20L18 43H10L8 39H2A2 2 0 0 1 0 37V23A2 2 0 0 1 2 21Z" fill="#FFC53D"/></svg><span><b>AFİ</b> Web Stüdyo</span><small id="u-surum"></small></button>
+      <button class="ust-secim" id="proje-adi" type="button" aria-haspopup="menu"><span></span></button>
+      <button class="ust-secim" id="sayfa-sec" type="button" aria-haspopup="menu"><span></span></button>
+      <nav class="ust-sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler">
+        <button type="button" role="tab" data-sekme="tasarim">Tasarım</button><button type="button" role="tab" data-sekme="blok">Bloklar</button><button type="button" role="tab" data-sekme="kod">Kod</button><button type="button" role="tab" data-sekme="ogret">Poz öğret</button>
+      </nav>
+      <span class="kayit" id="kayit" role="status"></span>
+      <button class="dugme calistir" id="calistir" type="button" title="Çalıştır (F5)"></button>
+      <button class="dugme cikti" id="zip" type="button">Zip indir</button>
+      <button class="ikon ust-ikon" id="diger" type="button" aria-label="Diğer işlemler" aria-haspopup="menu"></button>
+    </header>
+    <main class="calisma" id="calisma">
+      <section class="bolme tasarimci" id="b-tasarim" role="tabpanel" aria-label="Tasarım"></section>
+      <section class="bolme bloklar" id="b-blok" role="tabpanel" aria-label="Bloklar"><div class="blok-cubuk"><label class="takim" title="Bütün blokları göster"><input type="checkbox" class="anahtar" role="switch" id="takim"> <span>Bütün bloklar</span></label><button class="ikon" id="b-geri" type="button" aria-label="Geri al" title="Geri al (Ctrl+Z)"></button><button class="ikon ters" id="b-ileri" type="button" aria-label="Yinele" title="Yinele (Ctrl+Y)"></button></div><div class="blok-ara" role="search"><input id="blok-ara" type="search" placeholder="Blok ara" aria-label="Blok ara" title="Blok ara (Ctrl+F). Enter ilk bloğu ekler." autocomplete="off" spellcheck="false" maxlength="60"></div><div class="blok-alan" id="blok-alan"></div><p class="blok-bos" id="blok-bos" hidden>Soldaki "Olaylar" bölümünden bir blok sürükleyerek başla. Sonra altına yapılacak işleri diz.</p></section>
+      <section class="bolme kod" id="b-kod" role="tabpanel" aria-label="Kod"></section>
+      <section class="bolme ogret" id="b-ogret" role="tabpanel" aria-label="Poz öğret"></section>
+    </main>
+    <div class="ayirac" id="ayirac-sag" role="separator" aria-orientation="vertical" aria-label="Sağ sütunun genişliği" tabindex="0" title="Sürükle; çift tıkla ilk hâline döner"></div>
+    <aside class="sag" id="sag">
+      <section class="onizleme" id="onizleme" aria-label="Önizleme">
+        <header><b id="o-baslik">Önizleme</b><div class="cihazlar" id="o-cihazlar" role="group" aria-label="Ekran genişliği"></div><button class="ikon" id="o-buyut" type="button" aria-label="Büyüt" title="Büyüt"></button></header>
+        <div class="o-kap" id="o-kap"><div class="o-kagit" id="o-kagit"></div><div class="o-bos" id="o-bos"><p>Program durdu.</p></div></div>
+      </section>
+      <div class="ayirac yatay" id="ayirac-dok" role="separator" aria-orientation="horizontal" aria-label="Alt panellerin yüksekliği" tabindex="0" title="Sürükle; çift tıkla ilk hâline döner"></div>
+      <section class="dok" id="dok">
+        <nav class="dok-sekmeler" id="dok-sekmeler" role="tablist" aria-label="Paneller"></nav>
+        <div class="dok-ic"><div id="p-kamera" role="tabpanel"></div><div id="p-kart" role="tabpanel"></div><div id="p-konsol" role="tabpanel"></div><div id="p-kod" role="tabpanel"></div><div id="p-sorun" role="tabpanel"></div></div>
+      </section>
+    </aside>
+    <nav class="hat" id="hat" aria-label="Algı hattı"></nav>
+  </div>
+
+  <div id="bildirimler" aria-live="polite"></div>
+  <script src="studyo/studyo.js"></script>
+</body>
+</html>

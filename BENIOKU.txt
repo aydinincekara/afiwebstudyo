@@ -1,0 +1,14 @@
+﻿AFİ Web Stüdyo 0.2.0
+====================
+
+Açmak için: BASLAT.bat dosyasına çift tıkla.
+Stüdyo tarayıcıda açılır (Chrome ya da Edge). Siyah pencere çalışırken açık kalsın.
+
+Önemli: önce zip'i bir klasöre çıkar, sonra BASLAT.bat'a tıkla. Zip'in içinden çalışmaz.
+
+İnternet gerekmez. Yapay zekâ modelleri bu klasörün içindedir, kamera görüntüsü bilgisayardan çıkmaz.
+Projeler tarayıcıda saklanır. Ortak bilgisayarda işin bitince "Zip indir" ile yanına al.
+
+Nasıl kullanılacağı: kilavuz.html
+Bu klasör olmadan kurmak için: AFI-Web-Studyo-Kurulum-0.2.0.exe
+Geliştirmek isteyenler için: README.md

@@ -1,0 +1,32 @@
+// Susayan Saksı: algılayıcıdaki neme göre yüzü ve yaprakları değişen saksı, bir de bağlantı şeması.
+import { y1, svg, yol, dik, daire, cok, yaprak } from './temel.js';
+import { YAZI } from './yazilar.js';
+
+const K = '#12352B', T = '#FF7A59', TK = '#D9532F', Y = ['#1E8A5F', '#2FAE77', '#167049'], SU = '#3FA9DE';
+const cizgi = (d, w, r = K) => yol(d, ` fill="none" stroke="${r}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+const yap = (x, y, a, o, f, boy = 170, en = 52) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${o})">${yol(yaprak(boy, en, 0.42), ` fill="${f}"`)}${cizgi(`M14 0H${boy * 0.8}`, 5, 'rgba(255,255,255,.35)')}</g>`;
+const bitki = {
+  susuz: `${cizgi('M400 420C396 340 420 300 470 280C520 262 560 290 566 330', 15, '#7C8F4E')}${cizgi('M400 420C402 350 370 316 320 306C280 300 250 326 246 356', 13, '#7C8F4E')}${cizgi('M400 420C398 350 394 300 372 256C356 226 326 226 312 246', 13, '#7C8F4E')}${yap(564, 322, 96, 0.9, '#9AA757')}${yap(490, 276, 74, 0.72, '#B5B765')}${yap(248, 350, 98, 0.86, '#9AA757')}${yap(316, 242, 128, 0.8, '#B5B765')}${yap(330, 306, 108, 0.62, '#8A9A4C')}`,
+  mutlu: `${cizgi('M400 420C398 320 404 220 400 130', 15, Y[2])}${cizgi('M400 330C440 300 470 280 500 270M400 300C360 270 330 252 300 246M400 390C450 376 490 370 520 372M400 380C350 366 310 360 280 364', 12, Y[2])}${yap(396, 140, -62, 1, Y[1])}${yap(404, 150, -122, 1, Y[0])}${yap(490, 274, -26, 1.05, Y[1])}${yap(310, 250, -152, 1.08, Y[0])}${yap(506, 372, -4, 0.86, Y[0])}${yap(294, 364, -176, 0.86, Y[1])}${yap(400, 134, -90, 0.9, Y[2])}`,
+};
+bitki.fazla = bitki.mutlu;
+const yuz = {
+  susuz: `${cizgi('M322 560q22 14 44 0M434 560q22 14 44 0', 9)}${yol('M356 622Q400 588 444 622Q438 634 400 632Q362 634 356 622Z', ` fill="${K}"`)}${yol('M392 628C388 664 424 664 420 628Z', ' fill="#FF9FB0"')}${cizgi('M312 532l40 -14M488 532l-40 -14', 8)}${yol('M520 540C530 556 538 566 538 578A15 15 0 0 1 508 578C508 566 514 556 520 540Z', ` fill="${SU}"`)}`,
+  mutlu: `${daire(344, 556, 17, K)}${daire(456, 556, 17, K)}${daire(350, 549, 6, '#fff')}${daire(462, 549, 6, '#fff')}${yol('M352 594Q400 660 448 594Z', ` fill="${K}"`)}${yol('M376 622Q400 606 424 622Q402 642 376 622Z', ' fill="#FF9FB0"')}${daire(306, 596, 18, TK, ' opacity=".55"')}${daire(494, 596, 18, TK, ' opacity=".55"')}`,
+  fazla: `${daire(344, 552, 25, '#fff')}${daire(456, 552, 25, '#fff')}${daire(344, 552, 11, K)}${daire(456, 552, 11, K)}<ellipse cx="400" cy="620" rx="20" ry="25" fill="${K}"/>${cizgi('M312 512q22 -20 44 -10M488 512q-22 -20 -44 -10', 8)}`,
+};
+/** hal: 'susuz' | 'mutlu' | 'fazla' */
+export const saksi = (hal) => svg(800, 840, `<g transform="translate(0 44)"><ellipse cx="400" cy="752" rx="${hal === 'fazla' ? 300 : 210}" ry="${hal === 'fazla' ? 34 : 20}" fill="${hal === 'fazla' ? SU : K}" opacity="${hal === 'fazla' ? 0.85 : 0.14}"/>${bitki[hal]}
+${hal === 'fazla' ? yol('M214 446C240 428 280 440 320 434S400 440 440 432S540 440 586 446V470H214Z', ` fill="${SU}"`) : `<ellipse cx="400" cy="446" rx="176" ry="26" fill="${hal === 'susuz' ? '#A9754E' : '#5B3822'}"/>${hal === 'susuz' ? cizgi('M300 440l26 14l22 -12l30 14M430 436l24 16l34 -10', 4, '#6E4527') : ''}`}
+${yol('M236 480H564L520 736Q517 752 500 752H300Q283 752 280 736Z', ` fill="${T}"`)}${yol('M236 480H564L558 516H242Z', ` fill="${TK}" opacity=".5"`)}${dik(206, 440, 388, 62, T, ' rx="16"')}${hal === 'fazla' ? `${yol('M262 440C262 470 256 500 262 536A11 11 0 0 0 284 536C288 500 282 470 286 440ZM520 440C520 480 514 520 520 570A10 10 0 0 0 540 570C544 520 538 480 542 440Z', ` fill="${SU}"`)}` : ''}${dik(224, 454, 120, 10, '#fff', ' rx="5" opacity=".35"')}${yuz[hal]}
+${hal === 'mutlu' ? cok(3, (i) => cizgi(['M600 180l26 -20', 'M622 224h34', 'M168 200l-28 -16'][i], 9, '#FFC53D')) : ''}</g>`);
+
+/** Bağlantı şeması: algılayıcı, kart ve ışık. */
+export const devre = () => { const yazi = (ad, x, y, o = 1, f = K, orta = true) => yol(YAZI[ad][1], ` transform="translate(${y1(x - (orta ? YAZI[ad][0] * o / 2 : 0))} ${y}) scale(${o})" fill="${f}"`), tel = (d, r) => cizgi(d, 15, K) + cizgi(d, 9, r);
+  return svg(1240, 620, `<g transform="translate(20 86) scale(.62)">${bitki.mutlu}</g><g transform="translate(300 236)">${yol('M14 60V166L22 180L30 166V60ZM42 60V166L50 180L58 166V60Z', ' fill="#C9D3D0"')}${dik(0, -34, 72, 100, '#1F6FB5', ' rx="8"')}${dik(14, -18, 44, 20, '#fff', ' rx="3" opacity=".85"')}${cok(3, (i) => daire(18 + i * 18, 50, 5, '#FFC53D'))}</g><g transform="translate(20 86) scale(.62)"><ellipse cx="400" cy="446" rx="176" ry="26" fill="#5B3822"/>${yol('M236 480H564L520 736Q517 752 500 752H300Q283 752 280 736Z', ` fill="${T}"`)}${dik(206, 440, 388, 62, T, ' rx="16"')}</g>
+${tel('M336 202C336 110 560 96 640 168', '#E5372C')}${tel('M318 202C314 60 620 44 700 168', '#22262A')}<g transform="translate(590 168)">${dik(0, 0, 330, 300, '#0C6B4F', ' rx="18"')}${dik(18, 16, 294, 30, K, ' rx="5"')}${dik(18, 254, 294, 30, K, ' rx="5"')}${cok(14, (i) => dik(28 + i * 20, 24, 11, 14, '#9FB8AF', ' rx="2"') + dik(28 + i * 20, 262, 11, 14, '#9FB8AF', ' rx="2"'))}${dik(118, 110, 104, 104, K, ' rx="8"')}${daire(138, 130, 6, '#9FB8AF')}${dik(-26, 104, 70, 82, '#C9D3D0', ' rx="6"')}${dik(262, 92, 34, 34, '#C9D3D0', ' rx="5"')}${daire(279, 109, 9, '#7F908A')}${daire(268, 190, 9, '#9BF0B8')}${yazi('v5', 56, 78, 0.62, '#fff')}${yazi('gnd', 112, 78, 0.62, '#fff')}${yazi('a0', 38, 244, 0.62, '#fff')}${yazi('p13', 268, 78, 0.62, '#fff')}</g>
+${tel('M354 202C362 150 500 150 530 270S500 520 580 520S644 480 634 446', '#FFC53D')}${tel('M858 200C870 90 1010 70 1060 190', '#3048F0')}${tel('M706 190C720 20 1110 4 1106 190', '#22262A')}
+<g transform="translate(958 107) rotate(-3)">${dik(-44, -15, 88, 30, '#E8D3A6', ' rx="13"')}${dik(-28, -15, 9, 30, '#E5372C')}${dik(-10, -15, 9, 30, '#E5372C')}${dik(8, -15, 9, 30, '#7A4A21')}${dik(26, -15, 6, 30, '#C9A227')}</g>
+<g transform="translate(1083 250)">${daire(0, 0, 104, '#FFC53D', ' opacity=".35"')}${cizgi('M-20 34V-54M22 34V-54', 8, '#9AA5A1')}${yol('M-46 26V88C-46 116 -26 132 2 132S50 116 50 88V26Z', ' fill="#FFC53D"')}${dik(-54, 10, 112, 24, '#E9A400', ' rx="7"')}${yol('M-26 60V90C-26 104 -18 110 -10 112', ' fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"')}</g>
+${yazi('nem', 268, 600, 1)}${yazi('kart', 755, 530, 1)}${yazi('isik', 1085, 440, 1)}`); };
+export const hepsi = () => ({ susuz: saksi('susuz'), mutlu: saksi('mutlu'), fazla: saksi('fazla'), genis_devre: devre() });

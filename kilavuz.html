@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFİ Web Stüdyo kılavuzu</title>
+  <link rel="icon" href="studyo/simge.svg">
+  <style>
+    :root { --ink: #1B1A3D; --ink-2: #3A3960; --ink-3: #5B5A80; --line: #D8DCEB; --cobalt: #3048F0; --cobalt-d: #2034C4; --signal: #FFC53D; --signal-l: #FFF4D6; --paper: #F5F6FB; --screen: #17163A; --display: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --mono: "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; } html:has(header) { scroll-padding-top: 72px; } html:has(header) nav { top: 84px; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 16.5px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    header { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 max(20px, calc((100% - 1180px) / 2)); background: var(--ink); color: #fff; }
+    header a { color: #fff; font-weight: 600; } header b { font: 600 16px/1 var(--display); } header span { margin: 0 auto 0 12px; font-size: 13px; color: #C9CBF5; }
+    .duzen { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; width: min(100% - 40px, 1180px); margin: 0 auto; padding: 40px 0 90px; }
+    nav { position: sticky; top: 24px; align-self: start; display: grid; gap: 2px; }
+    nav a { padding: 6px 10px; border-radius: 7px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px; } nav a:hover { background: var(--paper); color: var(--cobalt-d); }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; } h1 { margin: 0 0 12px; font-size: 44px; } h2 { margin: 64px 0 12px; font-size: 30px; } h3 { margin: 32px 0 6px; font-size: 20px; }
+    p, ul, ol { max-width: 70ch; margin: 0 0 14px; } li { margin-bottom: 6px; } a { color: var(--cobalt-d); }
+    img { display: block; width: 100%; height: auto; margin: 20px 0 24px; border: 1px solid var(--line); border-radius: 10px; }
+    code, kbd { font: 500 .88em/1.4 var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--paper); } pre { margin: 0 0 18px; padding: 16px 20px; border-radius: 9px; background: var(--screen); color: #E9EBF8; overflow-x: auto; } pre code { padding: 0; background: none; font-size: 14px; line-height: 1.6; }
+    .tablo { margin: 14px 0 22px; overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 15.5px; } th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } th { font-family: var(--display); }
+    .dikkat { margin: 0 0 18px; padding: 14px 18px; border-radius: 9px; background: var(--signal-l); max-width: 76ch; } .dikkat p:last-child { margin: 0; }
+    :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+    @media (max-width: 860px) { .duzen { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; } nav { position: static; grid-template-columns: 1fr 1fr; } h1 { font-size: 34px; } h2 { margin-top: 44px; font-size: 26px; } }
+    @media print { header, nav { display: none; } .duzen { display: block; } }
+  </style>
+</head>
+<body>
+  <header><b>AFİ Web Stüdyo kılavuzu</b><span data-surum>Sürüm 0.2.0</span><a href="index.html">Stüdyoyu aç</a></header>
+  <script>
+    // Stüdyonun içinde açıldıysa üst çubuk gerekmez, Esc pencereyi kapatır.
+    try {
+      const pencere = window.frameElement?.closest('dialog');
+      if (pencere) { document.querySelector('header').remove(); addEventListener('keydown', (o) => { if (o.key === 'Escape') pencere.close(); }); }
+    } catch { /* başka bir sitenin içinde */ }
+  </script>
+  <div class="duzen">
+    <nav aria-label="Bölümler"><a href="#ac">Kurma ve açma</a><a href="#hazir">Hazır siteyle başlama</a><a href="#ilk">İlk proje</a><a href="#gorunum">Bölüm, renk, tablo</a><a href="#ara">Blok arama</a><a href="#gecmis">Geçmiş</a><a href="#kod">Bloklara elle kod</a><a href="#kamera">Kamera ve kukla</a><a href="#ogret">Poz öğretme</a><a href="#kart">Arduino ve ESP</a><a href="#baglanti">Bağlantı tablosu</a><a href="#kendi">Kendi Arduino programın</a><a href="#yayin">Siteyi verme</a><a href="#sorun">Sorun giderme</a></nav>
+    <main>
+      <h1>Gören, karar veren ve hareket ettiren siteler</h1>
+      <p>Stüdyoda her proje bir zincirdir: göz görür, algı tanır, blok karar verir, kart ya da sayfa yapar. Ekranın altındaki şerit bu zinciri canlı gösterir. Bir halka çalışmıyorsa sorunun nerede olduğunu oradan anlarsın; halkaya tıklayınca ilgili panel açılır.</p>
+      <img src="kilavuz/zincir.jpg" width="1280" height="720" alt="Bloklar, önizleme ve sanal kart: kuklanın kolları yukarıda, pin 13'teki ışık yanıyor, alttaki şeritte dört halka da renkli.">
+
+      <h2 id="ac">Kurma ve açma</h2>
+      <p><code>AFI-Web-Studyo-Kurulum-0.2.0.exe</code> dosyasına çift tıkla ve adımları izle. Yönetici izni ve internet gerekmez. Stüdyo masaüstündeki simgeyle kendi penceresinde açılır; bunun için bilgisayardaki Chrome'u, yoksa Edge'i kullanır. Kaldırmak istersen Windows'un Ayarlar, Uygulamalar bölümüne git.</p>
+      <div class="dikkat"><p>Windows "bilgisayarınızı korudu" diye uyarırsa "Ek bilgi"ye, sonra "Yine de çalıştır"a bas. Kurulum dosyası ücretli bir imza taşımadığı için bu uyarı çıkar.</p></div>
+      <p>Projeler o bilgisayarda, programın içinde durur. Programı güncellemek onları silmez; kaldırırken silinip silinmeyeceğini sen seçersin. Başka bir bilgisayara taşımak için "Zip indir"e, orada "Zip'ten aç"a bas.</p>
+      <h3>Sınıftaki bütün bilgisayarlara kurma</h3>
+      <p>Kurulum dosyasını USB bellekten ya da ortak klasörden çalıştır. Soru sormadan kurması için komut satırına <code>AFI-Web-Studyo-Kurulum-0.2.0.exe /S</code> yaz. Program, kuran Windows kullanıcısı için kurulur; bilgisayarda birden çok kullanıcı varsa her biri bir kez kurar. Yeni sürümü eskisinin üstüne kurabilirsin, projeler kalır.</p>
+      <h3>Kurmadan açma</h3>
+      <p>Zip'i bir klasöre çıkar, <code>BASLAT.bat</code> dosyasına çift tıkla. Stüdyo Chrome'da ya da Edge'de açılır. Siyah pencere çalışırken açık kalmalı; onu kapatınca stüdyo da durur. İnternet gerekmez.</p>
+      <p>Kamera ve kart, tarayıcının güvenlik kuralı gereği yalnızca bu adreste ya da <code>https</code> ile açılan sitede çalışır. <code>index.html</code> dosyasına doğrudan çift tıklarsan bloklar ve kukla çalışır, kamera ve zip indirme çalışmaz.</p>
+      <p>Mac ve Linux'ta klasörde bir uçbirim açıp <code>python3 -m http.server 8140</code> yaz, sonra <code>http://localhost:8140</code> adresine git.</p>
+
+      <h3>Hangi sürümü kullanıyorum?</h3>
+      <p>Sürüm numarası başlangıç sayfasının sağ üstünde ve stüdyonun üst çubuğunda yazar. Başlangıç sayfasındakine tıklayınca o sürümün yenilikleri açılır. İndirdiğin zip'in içindeki <code>BENIOKU.txt</code>, sitenin hangi sürümle yapıldığını söyler.</p>
+      <p>Yeni sürüm eski projeleri açar. Eski sürüm ise yenisiyle kaydedilmiş projeyi açmaz, stüdyoyu güncellemeni ister. Bu yüzden sınıftaki bilgisayarları birlikte güncelle.</p>
+
+      <h2 id="hazir">Hazır siteyle başlama</h2>
+      <p>Başlangıç sayfasında dokuz hazır site var. Resmin üstüne gelince sayfanın sonuna kadar kayar, tıklayınca bir kopyası Tasarım bölümünde açılır. Bütün çizimler, yazılar ve bloklar o kopyanın içindedir; istediğini değiştir, sil, yerine kendi fotoğrafını koy.</p>
+      <img src="kilavuz/baslangic.jpg" width="1280" height="720" alt="Başlangıç sayfası: Hazır siteler başlığının altında sergi, portfolyo, kulüp ve okul gazetesi sitelerinin resimleri.">
+      <p>Yazıyı yerinde değiştirmek için üstüne çift tıkla. Her sitenin blokları başka bir işi gösterir; ders için seçerken şu listeye bak:</p>
+      <div class="tablo"><table>
+        <tr><th>Site</th><th>Bloklarında ne var?</th></tr>
+        <tr><td>Sergi</td><td>Bir tarihe kalan gün, elle yazılmış CSS ile fotoğrafı negatife çevirme</td></tr>
+        <tr><td>Portfolyo</td><td>Göster ve gizle ile süzgeç, ikinci sayfaya geçiş</td></tr>
+        <tr><td>Kulüp</td><td>Formu denetleme: ad boşsa uyarı, doluysa selam</td></tr>
+        <tr><td>Okul gazetesi</td><td>Günün tarihi, yazı büyütme, tarayıcıda saklanan beğeni</td></tr>
+        <tr><td>Deney defteri</td><td>Liste, listenin her öğesi için tekrar, grafik çizme</td></tr>
+        <tr><td>Buluş tanıtımı</td><td>Nem algılayıcısı ve ışık; üç duruma ayrılan koşul</td></tr>
+        <tr><td>Bilgi yarışması</td><td>Listeler, kendi bloğunu (işlev) yapma, puan</td></tr>
+        <tr><td>Dallanan hikâye</td><td>Altı sayfa; bir sayfada alınan anahtarı ötekinde hatırlama</td></tr>
+        <tr><td>Kişisel site</td><td>En yalını: menü, tanıtım, form</td></tr>
+      </table></div>
+
+      <h2 id="ilk">İlk proje</h2>
+      <ol>
+        <li>"Yeni proje"ye bas, bir ad ver. Tasarım bölümü açılır.</li>
+        <li>Soldan bir "Düğme" ve bir "Kart düğmesi" sürükleyip sayfaya bırak. Sağdaki panelden düğmenin adını <code>isikDugmesi</code> yap.</li>
+        <li>Düğmeye çift tıkla. Bloklar bölümünde "isikDugmesi tıklanınca" bloğu hazır gelir.</li>
+        <li>"Kart" bölümünden "pin 13 aç" bloğunu altına tak.</li>
+        <li>Önizlemede düğmeye tıkla. Kart panelindeki sanal ışık yanar. Gerçek kartın varsa aynı proje onunla da çalışır.</li>
+      </ol>
+      <img src="kilavuz/tasarim.jpg" width="1280" height="720" alt="Tasarım bölümü: solda bileşenler, ortada sayfa, sağda seçili düğmenin özellikleri ve kod aynası.">
+      <p>Özellikler panelinde her satırın yanında gerçek HTML ya da CSS adı da yazar. Alttaki kod aynası, yaptığın değişikliğin kodda neye karşılık geldiğini anında gösterir.</p>
+      <p>"Bölüm" sayfayı enine kaplayan bir alandır. "Kutu", "Satır" ve "Izgara" içindekileri düzene sokar. "Sahne"de ise bileşenler bıraktığın yerde durur; oyunlar ve kumanda ekranları için onu kullan.</p>
+
+      <h2 id="gorunum">Bölüm, renk, tablo</h2>
+      <h3>Hazır bölümler</h3>
+      <p>Tasarım bölümünün solunda, bileşenlerin altında 29 hazır bölüm beş grupta durur. Sürükleyip sayfaya bırak ya da çift tıkla. Köşesinde blok işareti olanlar bloklarıyla gelir: geri sayım, sekmeler, bilgi sorusu, beğeni sayacı gibi. Bıraktığın anda çalışırlar; bloklarını Bloklar bölümünde bulursun.</p>
+      <img src="kilavuz/bolumler.jpg" width="1280" height="720" alt="Tasarım bölümü: solda Etkileşimli grubundaki hazır bölümler, ortada okul gazetesi, sağda çubuk grafiğin verileri.">
+      <h3>Renkler ve yazı tipleri</h3>
+      <p>Yukarıdaki yolda "Sayfa"ya tıkla. Sağdaki panelde 14 renk takımı ve 11 yazı tipi eşlemesi var; birini seçince bütün sayfalar değişir. "Kendi renklerin"de dört rengi sen seçersin, düğme yazısı ve çizgiler gibi ötekiler onlardan hesaplanır. Seçtiğin yazı zeminde okunmuyorsa stüdyo söyler ve en yakın okunur rengi önerir.</p>
+      <p>Aynı yerde "Sekme simgesi" var: buraya koyduğun emoji, tarayıcı sekmesinde sitenin adının yanında görünür.</p>
+      <h3>Tablo ve çubuk grafik</h3>
+      <p>Tabloyu seç, "Tabloyu düzenle"ye bas. Excel'den ya da E-Tablolar'dan kopyaladığın hücreleri yapıştırabilirsin. Çubuk grafikte her satıra bir ad ve sayı yaz: <code>Köfte: 38</code>. İkisini de bloklarla çalışırken değiştirebilirsin; oylama ve puan tablosu böyle yapılır.</p>
+      <h3>Telefonda görünüş</h3>
+      <p>Yüzeyin üstündeki simgelerle sayfayı telefon, tablet ve bilgisayar genişliğinde gör. Izgaralar telefonda tek sütuna iner; küçük kutularda "Telefonda sütun"u iki yap. Büyük başlıklar ekrana sığacak kadar küçülür.</p>
+
+      <h2 id="ara">Blok arama</h2>
+      <p>Blokların üstündeki "Blok ara" kutusuna ne yapmak istediğini yaz: <code>led yak</code>, <code>gülümseyince</code>, <code>geri sayım</code>. Türkçe harfler ve ekler fark etmez. Uygun bloklar yanda listelenir, oradan sürüklersin.</p>
+      <img src="kilavuz/arama.jpg" width="1280" height="720" alt="Bloklar bölümü: arama kutusunda led yazıyor, yanında ışıkla ilgili dört blok listeleniyor.">
+      <ul>
+        <li>Seçeneği de yazarsan blok hazır gelir: <code>sağ ok</code> yazınca "sağ ok tuşuna basılınca".</li>
+        <li>Bileşenin adını yazarsan o seçili gelir: <code>kedi gizle</code>.</li>
+        <li>Enter, listedeki ilk bloğu seçili bloğun altına takar. <kbd>Ctrl</kbd> + <kbd>F</kbd> kutuya götürür, <kbd>Esc</kbd> kapatır.</li>
+      </ul>
+
+      <h2 id="gecmis">Geçmiş</h2>
+      <p>Proje, sen çalışırken birkaç dakikada bir kendiliğinden saklanır. Eski bir hâline bakmak için üstteki proje adına tıkla, "Geçmiş"i seç. Soldan bir saat seçince o hâli sağda görünür.</p>
+      <img src="kilavuz/gecmis.jpg" width="1280" height="720" alt="Geçmiş penceresi: solda saklanan hâller, sağda seçilen hâlin görünüşü, altta Bu hâline dön düğmesi.">
+      <p>"Bu hâline dön" projeyi geri alır; beğenmezsen çıkan bildirimdeki "Vazgeç"e bas. "Kopya olarak aç" ise bugünkü projeye dokunmaz, eskisini ayrı bir proje yapar. Önemli bir yere geldiğinde yukarıdaki kutuya bir ad yazıp sakla: "Menü bitti" gibi.</p>
+      <p>Geçmiş yalnızca bu bilgisayarda durur, zip'in içine girmez. Projeyi silersen geçmişi de silinir.</p>
+
+      <h2 id="kod">Bloklara elle kod</h2>
+      <p>Bloklar yetmediğinde projeden çıkman gerekmez. Kodu tam ihtiyaç duyduğun yere yazarsın.</p>
+      <div class="tablo"><table>
+        <tr><th>Nereye</th><th>Nasıl</th></tr>
+        <tr><td>Değişkenin değerine</td><td>"Değişkenler" bölümündeki hazır bloğu al ya da "JavaScript değeri" bloğunu yuvaya tak. Örnek: <code>Math.min(0.5 + puan * 0.05, 2)</code></td></tr>
+        <tr><td>Herhangi bir yuvaya</td><td>Yuvadaki silik değere sağ tıkla, "Bu yuvaya elle kod yaz"ı seç.</td></tr>
+        <tr><td>Blokların arasına</td><td>"JavaScript" bloğunu diz. Bileşenleri ve değişkenleri adlarıyla kullan: <code>baslik1.textContent = "Bitti";</code></td></tr>
+        <tr><td>Bir bileşenin içine HTML</td><td>"… içinde yerine yaz" bloğu. Kodun içinde <code>${puan}</code> yazarsan değişkenin değeri konur. Hazır HTML için tasarımda "HTML parçası" bileşeni de var.</td></tr>
+        <tr><td>Görünüme CSS</td><td>Tek bileşen için özellikler panelindeki "Elle CSS", bütün sayfa için "CSS kuralları" bloğu.</td></tr>
+        <tr><td>Bütün sayfalara</td><td>Kod bölümündeki <code>ek.js</code> ve <code>ek.css</code> dosyaları.</td></tr>
+      </table></div>
+      <img src="kilavuz/elle-kod.jpg" width="1280" height="720" alt="Bir değişkenin yuvasına JavaScript ifadesi yazma penceresi.">
+      <p>Bir bloğun kodda neye benzediğini görmek için sağ tıkla, "Bu bloğu koda çevir"i seç. Geri alınca blok geri gelir. Sağ alttaki "Kod" panelinde bütün program görünür; seçtiğin bloğun satırları parlar.</p>
+      <p>Yazdığın kodda hata varsa yalnızca o blok atlanır, gerisi çalışır. "Sorunlar" ve "Konsol" hatayı Türkçe anlatır, tıklayınca bloğa götürür. Hiç bitmeyen döngüler sayfayı dondurmadan durdurulur.</p>
+      <p>Tamamen koda geçmek istersen Kod bölümündeki "Koda geç", projenin bir kopyasını sıradan HTML, CSS ve JavaScript dosyaları olarak açar. Blok projen olduğu gibi kalır.</p>
+
+      <h2 id="kamera">Kamera ve kukla</h2>
+      <p>Her proje önce kuklayla açılır. Kuklanın ellerini, ayaklarını, başını ve gövdesini fareyle sürükle; Kamera panelinden el işaretini, yüz ifadesini ve elindeki nesneyi değiştir. Bloklar kuklayla kamera arasında fark görmez, bu yüzden sınıfta kamera açmadan da bütün projeler denenir.</p>
+      <p>Gerçek kamera için Kamera panelinde "Kamera"yı seç. Stüdyo dört şeyi tanır:</p>
+      <div class="tablo"><table>
+        <tr><th>Model</th><th>Tanıdıkları</th></tr>
+        <tr><td>Vücut</td><td>33 nokta, 10 hazır poz (kollar yukarıda, eller belde, çömelme…), eklem açıları, gövde eğimi, en çok 4 kişi</td></tr>
+        <tr><td>El</td><td>İki el, 21'er nokta, 8 hazır işaret, açık parmak sayısı, başparmak ile işaret parmağının açıklığı</td></tr>
+        <tr><td>Yüz</td><td>Gülümseme, ağız açma, göz kırpma, kaş kaldırma, dudak büzme; başın dönüşü</td></tr>
+        <tr><td>Nesne</td><td>80 eşya ve hayvan: bardak, kitap, telefon, top, kedi…</td></tr>
+      </table></div>
+      <p>Yalnızca bloklarında geçen modeller yüklenir. Görüntü bilgisayardan çıkmaz: modeller de hesap da tarayıcının içindedir, hiçbir sunucuya bağlanılmaz.</p>
+      <div class="dikkat"><p>Yayınladığın sitede kameranın açılması için sayfada "Kamera" bileşeni ya da bir düğmeye bağlı "kamerayı aç" bloğu olmalı. Unutursan "Sorunlar" paneli söyler.</p></div>
+
+      <h2 id="ogret">Poz öğretme</h2>
+      <img src="kilavuz/ogret.jpg" width="1280" height="720" alt="Poz öğret bölümü: solda kukla, sağda Zafer ve Boş duruş pozlarının örnekleri ve benzerlikleri.">
+      <ol>
+        <li>"Poz öğret" bölümünde "Yeni poz"a bas, ad ver.</li>
+        <li>Pozu yap, "Basılı tut, örnek topla"ya bas. Uzakta durman gerekiyorsa "Sayaçla çek" üç saniye geri sayar.</li>
+        <li>En az 15 örnek topla; toplarken biraz kıpırda, sağa sola dön.</li>
+        <li>Bir de "Boş duruş" öğret. Neyin poz olmadığını bilen bilgisayar daha az yanılır.</li>
+        <li>"Bloğunu ekle"ye bas. Poz, bloklarda yanında ★ ile görünür.</li>
+      </ol>
+      <p>Saklanan şey fotoğraf değil, noktaların birbirine göre yerleridir. Bu yüzden proje dosyasını paylaşmak kimsenin görüntüsünü paylaşmak anlamına gelmez.</p>
+
+      <h2 id="kart">Arduino ve ESP</h2>
+      <p>Kart paneli önce sanal kartla açılır. Bloklarda kullandığın her pin ekranda bir parça olur: ışık, servo, buzzer, düğme, potansiyometre, uzaklık algılayıcısı. Düğmeye basabilir, kaydırıcıları oynatabilirsin.</p>
+      <h3>Gerçek kartı hazırlama (bir kez)</h3>
+      <div class="tablo"><table>
+        <tr><th>Kart</th><th>Yapılacak</th></tr>
+        <tr><td>Uno, Nano, Mega</td><td>Kartı USB ile tak. Kart panelinde "Kart ayarları", "Kart yazılımını yükle", "Kartı seç ve yükle". Yaklaşık 10 saniye sürer.</td></tr>
+        <tr><td>ESP32, ESP8266, Leonardo, Micro</td><td>Aynı pencereden <code>afi_kart.ino</code> dosyasını indir, Arduino programında aç, kartını seçip yükle. Ek kütüphane gerekmez.</td></tr>
+      </table></div>
+      <p>Bundan sonra karta yeniden program yüklemen gerekmez; blokları değiştirince kart hemen yeni programa uyar. "Bağlantı yolu"ndan USB'yi seçip "Bağla"ya bas. ESP32 Bluetooth ile de bağlanır; Wi-Fi için dosyanın başındaki <code>AFI_WIFI</code> değerini 1 yap.</p>
+      <p>Tarayıcı kapanırsa ya da bağlantı koparsa kart iki buçuk saniye sonra bütün çıkışlarını kendisi kapatır; motor dönmeye devam etmez.</p>
+      <p>Sınıfta birden çok ESP32 varsa her birine <code>KART_ADI</code> satırından ayrı ad ver, yoksa Bluetooth listesinde hangisinin senin olduğu anlaşılmaz.</p>
+
+      <h2 id="baglanti">Bağlantı tablosu</h2>
+      <div class="tablo"><table>
+        <tr><th>Parça</th><th>Uno bağlantısı</th><th>Blok</th></tr>
+        <tr><td>LED</td><td>Pin 13, 220 Ω direnç, uzun bacak; kısa bacak GND. Uno'nun üstündeki ışık da pin 13'tedir.</td><td>pin 13 aç</td></tr>
+        <tr><td>Parlaklığı ayarlanan LED</td><td>Aynısı, pin 3, 5, 6, 9, 10 ya da 11</td><td>pin 9 parlaklığını %50 yap</td></tr>
+        <tr><td>Servo</td><td>Sarı ya da turuncu: pin 9. Kırmızı: 5V. Kahverengi: GND</td><td>servo pin 9 açısını 90 derece yap</td></tr>
+        <tr><td>Buzzer</td><td>Artı: pin 8. Eksi: GND</td><td>buzzer pin 8 Do notasını çal</td></tr>
+        <tr><td>Düğme</td><td>Bir bacak pin 2, öteki GND. Direnç gerekmez.</td><td>pin 2 düğmesine basılınca</td></tr>
+        <tr><td>Potansiyometre</td><td>Orta bacak A0, yanlar 5V ve GND</td><td>analog A0 değeri</td></tr>
+        <tr><td>HC-SR04</td><td>Trig: pin 7. Echo: pin 6. VCC: 5V. GND: GND</td><td>uzaklık (cm)</td></tr>
+        <tr><td>DC motor</td><td>L9110 ya da L298N sürücü kartı: girişleri pin 5 ve 6. Motorun kendi pili olsun.</td><td>motor hızını %60 yap</td></tr>
+      </table></div>
+      <div class="dikkat">
+        <p>Motoru hiçbir zaman doğrudan pine bağlama. Birden çok servo kullanıyorsan servoları ayrı 5 volt kaynaktan besle, kaynağın eksisini kartın GND'sine bağla.</p>
+        <p>ESP32 ve ESP8266 pinleri 3,3 volttur. Potansiyometreyi 3V3'e bağla; HC-SR04'ün Echo ucunu iki dirençle (1 kΩ ve 2 kΩ) düşürmeden bağlama, kartı bozar.</p>
+        <p>Uno'da servo çalışırken 9 ve 10 numaralı pinler, buzzer çalarken 3 ve 11 numaralı pinler parlaklık ayarlayamaz. "Sorunlar" paneli bu çakışmaları yakalar.</p>
+      </div>
+
+      <h2 id="kendi">Kendi Arduino programın</h2>
+      <p>AFİ kart yazılımı yerine kendi programını da yükleyebilirsin. Sayfa ile kart, satır satır mesajlaşır: "karta … mesajını yolla" ve "karttan mesaj gelince" blokları her Arduino programıyla çalışır.</p>
+      <pre><code>void setup() { Serial.begin(115200); pinMode(13, OUTPUT); }
+
+void loop() {
+  if (Serial.available()) {
+    String gelen = Serial.readStringUntil('\n');   // sayfadan gelen mesaj
+    digitalWrite(13, gelen == "yak");
+    Serial.println("tamam " + gelen);              // sayfaya giden mesaj
+  }
+}</code></pre>
+
+      <h2 id="yayin">Siteyi verme</h2>
+      <p>"Zip indir" siteyi bütünüyle verir: HTML, CSS, JavaScript, gereken modeller ve bir başlatıcı. Alan kişi zip'i çıkarıp <code>BASLAT.bat</code>'a tıklar. Aynı zip stüdyoda "Zip'ten aç" ile yeniden düzenlenir; ödev teslimi için tek dosya yeter.</p>
+      <p>İnternette yayınlamak için zip'in içindekileri bir GitHub deposuna yükle, deponun ayarlarından Pages'i aç. Site <code>https</code> ile açıldığı için kamera ve USB kart orada da çalışır. On üç yaşından küçükler GitHub hesabı açamaz; öğretmenin hesabı kullanılabilir.</p>
+      <p>Kamerasız küçük siteler için "⋯" menüsündeki "Tek dosyalık site indir" her şeyi tek bir <code>.html</code> dosyasına koyar.</p>
+      <p>Fotoğraflar yüklenirken küçültülür ve telefonun içine yazdığı konum bilgisi silinir. "Sorunlar" paneli sayfada telefon numarası, e-posta, açıklamasız resim ya da zor okunan yazı görürse yayınlamadan önce uyarır.</p>
+
+      <h2 id="sorun">Sorun giderme</h2>
+      <div class="tablo"><table>
+        <tr><th>Ne oluyor?</th><th>Ne yapmalı?</th></tr>
+        <tr><td>Kurulum dosyası hiç çalışmıyor</td><td>Windows 11'de "Akıllı Uygulama Denetimi" açıksa imzasız programlar engellenir. Windows Güvenliği'nden kapatılabilir, ama bilgisayarın korumasını azaltır; önce bilgisayarın sorumlusuna sor.</td></tr>
+        <tr><td>Simgeye tıklayınca stüdyo açılmıyor</td><td>Birkaç saniye bekle. Yine açılmazsa Dosya Gezgini'nin adres satırına <code>%LOCALAPPDATA%\AFI Web Studyo</code> yaz; <code>gunluk.txt</code> dosyasında nedeni yazar.</td></tr>
+        <tr><td>Kamera açılmıyor</td><td>Kurulu programda stüdyoyu kapatıp yeniden aç; izin yeniden sorulur. Tarayıcıda adres çubuğundaki kamera simgesinden izin ver. Windows'un Ayarlar, Gizlilik ve güvenlik, Kamera bölümünde kamera açık olsun. Zoom ya da Teams açıksa kapat. Bu arada kuklayla sürdür.</td></tr>
+        <tr><td>Kamera yavaş ya da “donanım hızlandırması kapalı” yazıyor</td><td>Tarayıcı ayarlarında donanım hızlandırma açık olsun. Aynı anda az model kullan; vücut, el ve yüz birlikte en yavaşıdır.</td></tr>
+        <tr><td>Kart listede yok</td><td>Bazı USB kabloları yalnızca şarj eder; başka kablo dene. CH340 çipli kartlarda sürücü gerekebilir.</td></tr>
+        <tr><td>"Kart açılamadı"</td><td>Arduino programının seri ekranını ve kartı kullanan öteki sekmeleri kapat.</td></tr>
+        <tr><td>Kart bağlı ama tepki yok</td><td>Kart panelinde "üstünde AFİ yazılımı yok" yazıyorsa yazılımı yükle. "Kartla konuşma" giden ve gelen satırları gösterir.</td></tr>
+        <tr><td>BASLAT.bat açılıp kapanıyor</td><td>Zip'i klasöre çıkardın mı? Okul bilgisayarında PowerShell kapalıysa Python yüklü bir bilgisayarda kendiliğinden onu kullanır.</td></tr>
+        <tr><td>Projemi bozdum</td><td>Önce <kbd>Ctrl</kbd> + <kbd>Z</kbd>. Yetmezse proje adına tıkla, "Geçmiş"ten bozulmadan önceki hâline dön.</td></tr>
+        <tr><td>"Bu proje stüdyonun daha yeni bir sürümüyle yapılmış"</td><td>O bilgisayara yeni kurulum dosyasını eskisinin üstüne kur. Projeler silinmez.</td></tr>
+        <tr><td>Projem yok olmuş</td><td>Kurulu programın projeleri programın içinde, zip'ten açılan stüdyonunkiler tarayıcıda durur; ikisi birbirini görmez. Tarayıcı geçmişini silmek oradaki projeleri de siler. Dersin sonunda zip indir.</td></tr>
+      </table></div>
+    </main>
+  </div>
+</body>
+</html>
